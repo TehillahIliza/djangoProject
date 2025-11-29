@@ -1,0 +1,210 @@
+{% extends "core/base.html" %}
+
+{% block title %}Ilia Boutique | About Us{% endblock %}
+
+{% block content %}
+<style>
+    .about-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 4rem 3rem;
+        border-radius: 20px;
+        margin-bottom: 4rem;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        animation: slideInDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .about-header h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2.8rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+    }
+
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5rem;
+        align-items: center;
+        margin-bottom: 4rem;
+    }
+
+    .about-text {
+        background: white;
+        padding: 3rem;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        animation: fadeInLeft 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+        border-left: 5px solid #667eea;
+    }
+
+    .about-text h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2rem;
+        color: #667eea;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+    }
+
+    .about-text p {
+        color: #555;
+        font-size: 1.05rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.95;
+    }
+
+    .about-image {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 3rem;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: fadeInRight 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.25);
+        min-height: 350px;
+    }
+
+    .about-image i {
+        font-size: 7rem;
+        color: #ffd93d;
+        animation: float 3s ease-in-out infinite;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 4rem;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        border: 2px solid transparent;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .stat-card:nth-child(1) { animation-delay: 0.2s; }
+    .stat-card:nth-child(2) { animation-delay: 0.4s; }
+    .stat-card:nth-child(3) { animation-delay: 0.6s; }
+
+    .stat-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 18px 50px rgba(102, 126, 234, 0.2);
+        border-color: #667eea;
+    }
+
+    .stat-number {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2.8rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.8rem;
+    }
+
+    .stat-label {
+        color: #555;
+        font-weight: 600;
+        font-size: 1.05rem;
+    }
+
+    @keyframes slideInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes fadeInRight {
+        from {
+            opacity: 0;
+            transform: translateX(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+    }
+
+    @media (max-width: 768px) {
+        .about-content { grid-template-columns: 1fr; }
+        .about-header h2 { font-size: 1.9rem; }
+        .stats { grid-template-columns: 1fr; }
+    }
+</style>
+
+<div class="about-header">
+    <h2><i class="fas fa-heart"></i> About Our Journey</h2>
+    <p>Discover the story behind our success</p>
+</div>
+
+<div class="about-content">
+    <div class="about-text">
+        <h3>Our Story</h3>
+        <p>We began with a bold vision: to create something meaningful that genuinely impacts people's lives. Through years of dedication, innovation, and collaboration, we've grown into a trusted leader in our field.</p>
+        <p>Our team comprises passionate individuals who believe in excellence. Every project, every interaction, and every decision is guided by our core values of integrity, quality, and customer satisfaction.</p>
+    </div>
+
+    <div class="about-image">
+        <i class="fas fa-handshake"></i>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-number">12K+</div>
+        <div class="stat-label">Satisfied Clients</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">150+</div>
+        <div class="stat-label">Team Members</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Client Retention</div>
+    </div>
+</div>
+{% endblock %}

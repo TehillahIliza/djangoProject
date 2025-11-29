@@ -1,0 +1,353 @@
+{% extends "core/base.html" %}
+
+{% block title %}Ilia Boutique | Contact Us{% endblock %}
+
+{% block content %}
+<style>
+    .contact-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 4rem 3rem;
+        border-radius: 20px;
+        margin-bottom: 4rem;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        animation: slideInDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .contact-header h2 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 2.8rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+    }
+
+    .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5rem;
+    }
+
+    .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .info-card {
+        background: white;
+        padding: 2.2rem;
+        border-radius: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        border-left: 5px solid #667eea;
+        position: relative;
+        overflow: hidden;
+        animation: fadeInLeft 0.8s ease forwards;
+    }
+
+
+    .info-card:nth-child(1) { animation-delay: 0.1s; }
+    .info-card:nth-child(2) { animation-delay: 0.2s; }
+    .info-card:nth-child(3) { animation-delay: 0.3s; }
+    .info-card:nth-child(4) { animation-delay: 0.4s; }
+
+    .info-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, rgba(102, 126, 234, 0.1), transparent);
+        transition: left 0.5s ease;
+        z-index: 0;
+    }
+
+    .info-card:hover::before {
+        left: 100%;
+    }
+
+    .info-card:hover {
+        transform: translateX(8px) translateY(-5px);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        border-left-color: #764ba2;
+    }
+
+    .info-card-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .info-card i {
+        font-size: 1.8rem;
+        color: #667eea;
+        margin-top: 0.4rem;
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        min-width: 30px;
+    }
+
+    .info-card:hover i {
+        color: #764ba2;
+        transform: scale(1.25) rotate(10deg);
+    }
+
+    .info-content h3 {
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.3rem;
+        color: #1a1a2e;
+        margin-bottom: 0.6rem;
+        font-weight: 700;
+    }
+
+    .info-content p {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .info-content a {
+        color: #667eea;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        font-weight: 600;
+    }
+
+    .info-content a:hover {
+        color: #764ba2;
+    }
+
+    .contact-form {
+        background: white;
+        padding: 3rem;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        animation: fadeInRight 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .form-group {
+        margin-bottom: 1.8rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.8rem;
+        font-weight: 700;
+        color: #1a1a2e;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 1.1rem 1.3rem;
+        border: 2px solid #e8e8e8;
+        border-radius: 10px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.95rem;
+        transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        background: #f8f9fa;
+        color: #1a1a2e;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+        color: #999;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: #667eea;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+        transform: translateY(-2px);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 140px;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 1.3rem 2rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        box-shadow: 0 12px 30px rgba(102, 126, 234, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .submit-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.2);
+        transition: left 0.5s ease;
+        z-index: 0;
+    }
+
+    .submit-btn:hover::before {
+        left: 100%;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 50px rgba(102, 126, 234, 0.5);
+    }
+
+    .submit-btn:active {
+        transform: translateY(-1px);
+    }
+
+    .submit-btn span {
+        position: relative;
+        z-index: 1;
+    }
+
+    @keyframes slideInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes fadeInRight {
+        from {
+            opacity: 0;
+            transform: translateX(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .contact-header h2 { font-size: 1.9rem; }
+        .contact-container {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        .contact-form { padding: 2rem; }
+    }
+</style>
+
+<div class="contact-header">
+    <h2><i class="fas fa-paper-plane"></i> Get In Touch</h2>
+    <p>We'd love to hear from you. Reach out anytime!</p>
+</div>
+
+<div class="contact-container">
+    <div class="contact-info">
+        <div class="info-card">
+            <div class="info-card-content">
+                <i class="fas fa-map-pin"></i>
+                <div class="info-content">
+                    <h3>Our Office</h3>
+                    <p>123 Main Street<br>Your City, State 12345<br>United States</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-content">
+                <i class="fas fa-phone"></i>
+                <div class="info-content">
+                    <h3>Phone</h3>
+                    <p><a href="tel:+15551234567">+1 (555) 123-4567</a></p>
+                    <p>Available Mon-Fri, 9AM-6PM EST</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-content">
+                <i class="fas fa-envelope"></i>
+                <div class="info-content">
+                    <h3>Email</h3>
+                    <p><a href="mailto:hello@mywebsite.com">hello@mywebsite.com</a></p>
+                    <p>We respond within 24 hours</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-card-content">
+                <i class="fas fa-clock"></i>
+                <div class="info-content">
+                    <h3>Business Hours</h3>
+                    <p><strong>Monday - Friday:</strong> 9:00 AM - 6:00 PM<br><strong>Saturday:</strong> 10:00 AM - 4:00 PM<br><strong>Sunday:</strong> Closed</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form method="POST" class="contact-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="name"><i class="fas fa-user"></i> Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="John Doe">
+        </div>
+
+        <div class="form-group">
+            <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="john@example.com">
+        </div>
+
+        <div class="form-group">
+            <label for="subject"><i class="fas fa-heading"></i> Subject</label>
+            <input type="text" id="subject" name="subject" required placeholder="How can we help?">
+        </div>
+
+        <div class="form-group">
+            <label for="message"><i class="fas fa-comment"></i> Message</label>
+            <textarea id="message" name="message" required placeholder="Tell us more about your inquiry..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            <span><i class="fas fa-paper-plane"></i> Send Message</span>
+        </button>
+    </form>
+</div>
+{% endblock %}}
